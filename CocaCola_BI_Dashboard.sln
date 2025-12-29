@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CocaCola_BI_Dashboard", "CocaCola_BI_Dashboard\CocaCola_BI_Dashboard.csproj", "{DC396E68-0C3D-4AE1-BE1F-8D56A5564AAD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DC396E68-0C3D-4AE1-BE1F-8D56A5564AAD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC396E68-0C3D-4AE1-BE1F-8D56A5564AAD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC396E68-0C3D-4AE1-BE1F-8D56A5564AAD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC396E68-0C3D-4AE1-BE1F-8D56A5564AAD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0B43B39B-32C3-447F-A1DB-C5389C6A0C1A}
+	EndGlobalSection
+EndGlobal

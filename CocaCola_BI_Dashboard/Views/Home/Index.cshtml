@@ -1,0 +1,214 @@
+﻿@{
+    ViewData["Title"] = "Executive Dashboard";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+    <h1 class="h3 text-gray-800">Panel de Control General</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary">Exportar PDF</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary">Excel</button>
+        </div>
+        <button type="button" class="btn btn-sm btn-danger d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modalRegistroVenta">
+            <span class="fs-5">+</span> Registrar Venta
+        </button>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-danger mb-3 shadow-sm" style="max-width: 18rem;">
+            <div class="card-header">Ingresos Totales</div>
+            <div class="card-body">
+                <h3 class="card-title">S/ @ViewBag.GranTotalDinero</h3>
+                <p class="card-text"><small>Acumulado Histórico</small></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-success mb-3 shadow-sm" style="max-width: 18rem;">
+            <div class="card-header text-success fw-bold">Meta 2025 (Saludable)</div>
+            <div class="card-body text-success">
+                <h3 class="card-title">S/ @ViewBag.Venta2025</h3>
+                <p class="card-text"><small>Crecimiento Sostenible</small></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-secondary mb-3 shadow-sm" style="max-width: 18rem;">
+            <div class="card-header">Transacciones</div>
+            <div class="card-body">
+                <h3 class="card-title">@ViewBag.GranTotalCantidad</h3>
+                <p class="card-text"><small>Unidades vendidas</small></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Evolución de Ingresos Anuales</h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-area" style="height: 330px;">
+                    <canvas id="chartVentasAnuales"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Market Share por Categoría</h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-pie pt-4 pb-2">
+                    <canvas id="chartCategorias"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-dark">Top Productos (Ranking)</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" width="100%" cellspacing="0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Ventas Totales</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var prod in ViewBag.TopProductos)
+                    {
+                        <tr>
+                            <td>@prod.NombreProducto</td>
+                            <td>@(prod.EsSaludable ? "Saludable" : "Tradicional")</td>
+                            <td class="fw-bold">S/ @prod.VentaTotal</td>
+                            <td>
+                                @if (prod.EsSaludable)
+                                {
+                                    <span class="badge bg-success">En auge</span>
+                                }
+                                else
+                                {
+
+                                    <span class="badge bg-warning text-dark">Estable</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalRegistroVenta" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="modalLabel"><i class="bi bi-cart-plus"></i> Nueva Transacción</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form asp-action="Create" method="post">
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <h6 class="text-muted border-bottom pb-2">Datos del Producto</h6>
+                            <div class="mb-3">
+                                <label class="form-label">Producto</label>
+                                <select name="ProductoId" class="form-select" asp-items="ViewBag.ProductoId"></select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Canal</label>
+                                <select name="CanalId" class="form-select" asp-items="ViewBag.CanalId"></select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Cliente</label>
+                                <select name="ClienteId" class="form-select" asp-items="ViewBag.ClienteId"></select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Proveedor</label>
+                                <select name="ProveedorId" class="form-select" asp-items="ViewBag.ProveedorId"></select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h6 class="text-muted border-bottom pb-2">Finanzas</h6>
+                            <div class="mb-3">
+                                <label class="form-label">Año Fiscal</label>
+                                <select name="TiempoId" class="form-select" asp-items="ViewBag.TiempoId"></select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Cantidad</label>
+                                <input name="CantidadVendida" type="number" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Ingreso Total (S/)</label>
+                                <input name="IngresoTotal" type="number" step="0.01" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Costo Operativo (S/)</label>
+                                <input name="CostoOperativo" type="number" step="0.01" class="form-control" required />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Guardar Venta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const ctxBar = document.getElementById('chartVentasAnuales');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.ChartLabels)),
+                datasets: [{
+                    label: 'Ingresos (S/)',
+                    data: @Html.Raw(Json.Serialize(ViewBag.ChartData)),
+                    backgroundColor: ['#e31c2d', '#e31c2d', '#198754'], 
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: { y: { beginAtZero: true } },
+                maintainAspectRatio: false 
+            }
+        });
+
+        const ctxDoughnut = document.getElementById('chartCategorias');
+        new Chart(ctxDoughnut, {
+            type: 'doughnut',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.CatLabels)),
+                datasets: [{
+                    data: @Html.Raw(Json.Serialize(ViewBag.CatData)),
+                    backgroundColor: ['#36b9cc', '#1cc88a', '#e74a3b', '#f6c23e', '#4e73df'],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                maintainAspectRatio: false
+            }
+        });
+    </script>
+}
